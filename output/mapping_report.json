@@ -1,0 +1,1360 @@
+{
+  "run_id": "run_20260428_093845_8cf43695",
+  "generated_at": "2026-04-28T09:38:49.262407",
+  "period": "2024-Q4",
+  "input_hash": "8cf436954695dc6ca355847c2c6b80c3",
+  "known_gaps": [
+    "Statement assembly (P&L, BS, CF, SOCIE) not implemented \u2014 out of scope for this slice",
+    "Multi-entity intercompany elimination requires entity registry \u2014 not in scope",
+    "Idempotency: run_id/hash computed and logged but not persisted to a results store",
+    "Gemma 2B is a weak local model \u2014 confidence scores indicative only; use frontier model in production",
+    "FX translation arithmetic not implemented \u2014 flagged accounts need rates applied downstream"
+  ],
+  "summary": {
+    "total_tb_rows": 62,
+    "after_consolidation": 61,
+    "mapped_accounts": 58,
+    "ambiguous_accounts": 2,
+    "unmapped_accounts": 1,
+    "validation_errors": 2,
+    "validation_warnings": 32,
+    "adjustments_total": 10,
+    "adjustments_accepted": 7,
+    "adjustments_rejected": 3,
+    "fx_warnings": 1,
+    "prior_period_warnings": 1,
+    "blocking_items_count": 5
+  },
+  "validation_errors": [
+    {
+      "type": "DUPLICATE_ACCOUNT_CODE",
+      "account_code": 6310,
+      "row_count": 2,
+      "total_debit": "283500.00",
+      "total_credit": "0.00",
+      "message": "Account 6310 appears 2 times in USD. Will be summed.",
+      "action": "SUM_AND_FLAG"
+    },
+    {
+      "type": "TB_IMBALANCE",
+      "total_debit": "69834500.00",
+      "total_credit": "71077000.00",
+      "difference": "1242500.00",
+      "message": "TB out of balance by $1242500.00 (USD rows). Likely FX rounding \u2014 investigate before finalising.",
+      "action": "INVESTIGATE_BEFORE_FINALISING"
+    }
+  ],
+  "validation_warnings": [
+    {
+      "type": "MULTI_CURRENCY_ACCOUNT",
+      "account_code": 1110,
+      "currencies": [
+        "USD",
+        "EUR",
+        "GBP"
+      ],
+      "message": "Account 1110 appears in 3 currencies. Will consolidate after FX translation.",
+      "action": "CONSOLIDATE_AFTER_FX"
+    },
+    {
+      "type": "MISSING_FX_RATE",
+      "currency": "GBP",
+      "rate_type": "period_end",
+      "message": "GBP missing period_end rate. BS accounts will fall back to period_average with disclosure flag.",
+      "action": "FALLBACK_TO_PERIOD_AVERAGE"
+    },
+    {
+      "type": "PRIOR_PERIOD_ONLY_ACCOUNT",
+      "account_code": 6905,
+      "account_name": "Sundry Operating Expenses",
+      "message": "Account 6905 in prior period but not current. Likely renamed or retired.",
+      "action": "REVIEW_COMPARATIVE"
+    },
+    {
+      "type": "CURRENT_PERIOD_NEW_ACCOUNT",
+      "account_code": 5120,
+      "account_name": "COGS - Manufacturing Overhead",
+      "message": "Account 5120 is new this period \u2014 opening balance will be zero in comparatives.",
+      "action": "ZERO_OPENING_BALANCE"
+    },
+    {
+      "type": "CURRENT_PERIOD_NEW_ACCOUNT",
+      "account_code": 6400,
+      "account_name": "Professional Fees",
+      "message": "Account 6400 is new this period \u2014 opening balance will be zero in comparatives.",
+      "action": "ZERO_OPENING_BALANCE"
+    },
+    {
+      "type": "CURRENT_PERIOD_NEW_ACCOUNT",
+      "account_code": 4100,
+      "account_name": "Product Revenue",
+      "message": "Account 4100 is new this period \u2014 opening balance will be zero in comparatives.",
+      "action": "ZERO_OPENING_BALANCE"
+    },
+    {
+      "type": "CURRENT_PERIOD_NEW_ACCOUNT",
+      "account_code": 7300,
+      "account_name": "FX Gain/Loss - Realized",
+      "message": "Account 7300 is new this period \u2014 opening balance will be zero in comparatives.",
+      "action": "ZERO_OPENING_BALANCE"
+    },
+    {
+      "type": "CURRENT_PERIOD_NEW_ACCOUNT",
+      "account_code": 8200,
+      "account_name": "Deferred Tax Expense",
+      "message": "Account 8200 is new this period \u2014 opening balance will be zero in comparatives.",
+      "action": "ZERO_OPENING_BALANCE"
+    },
+    {
+      "type": "CURRENT_PERIOD_NEW_ACCOUNT",
+      "account_code": 6410,
+      "account_name": "Insurance",
+      "message": "Account 6410 is new this period \u2014 opening balance will be zero in comparatives.",
+      "action": "ZERO_OPENING_BALANCE"
+    },
+    {
+      "type": "CURRENT_PERIOD_NEW_ACCOUNT",
+      "account_code": 4110,
+      "account_name": "Service Revenue",
+      "message": "Account 4110 is new this period \u2014 opening balance will be zero in comparatives.",
+      "action": "ZERO_OPENING_BALANCE"
+    },
+    {
+      "type": "CURRENT_PERIOD_NEW_ACCOUNT",
+      "account_code": 7310,
+      "account_name": "FX Gain/Loss - Unrealized",
+      "message": "Account 7310 is new this period \u2014 opening balance will be zero in comparatives.",
+      "action": "ZERO_OPENING_BALANCE"
+    },
+    {
+      "type": "CURRENT_PERIOD_NEW_ACCOUNT",
+      "account_code": 9999,
+      "account_name": "Suspense - Unmapped",
+      "message": "Account 9999 is new this period \u2014 opening balance will be zero in comparatives.",
+      "action": "ZERO_OPENING_BALANCE"
+    },
+    {
+      "type": "CURRENT_PERIOD_NEW_ACCOUNT",
+      "account_code": 6300,
+      "account_name": "Marketing and Advertising",
+      "message": "Account 6300 is new this period \u2014 opening balance will be zero in comparatives.",
+      "action": "ZERO_OPENING_BALANCE"
+    },
+    {
+      "type": "CURRENT_PERIOD_NEW_ACCOUNT",
+      "account_code": 7200,
+      "account_name": "Interest Expense",
+      "message": "Account 7200 is new this period \u2014 opening balance will be zero in comparatives.",
+      "action": "ZERO_OPENING_BALANCE"
+    },
+    {
+      "type": "CURRENT_PERIOD_NEW_ACCOUNT",
+      "account_code": 8100,
+      "account_name": "Current Tax Expense",
+      "message": "Account 8100 is new this period \u2014 opening balance will be zero in comparatives.",
+      "action": "ZERO_OPENING_BALANCE"
+    },
+    {
+      "type": "CURRENT_PERIOD_NEW_ACCOUNT",
+      "account_code": 6310,
+      "account_name": "Travel and Entertainment",
+      "message": "Account 6310 is new this period \u2014 opening balance will be zero in comparatives.",
+      "action": "ZERO_OPENING_BALANCE"
+    },
+    {
+      "type": "CURRENT_PERIOD_NEW_ACCOUNT",
+      "account_code": 6200,
+      "account_name": "Rent Expense",
+      "message": "Account 6200 is new this period \u2014 opening balance will be zero in comparatives.",
+      "action": "ZERO_OPENING_BALANCE"
+    },
+    {
+      "type": "CURRENT_PERIOD_NEW_ACCOUNT",
+      "account_code": 7100,
+      "account_name": "Interest Income",
+      "message": "Account 7100 is new this period \u2014 opening balance will be zero in comparatives.",
+      "action": "ZERO_OPENING_BALANCE"
+    },
+    {
+      "type": "CURRENT_PERIOD_NEW_ACCOUNT",
+      "account_code": 6210,
+      "account_name": "Utilities",
+      "message": "Account 6210 is new this period \u2014 opening balance will be zero in comparatives.",
+      "action": "ZERO_OPENING_BALANCE"
+    },
+    {
+      "type": "CURRENT_PERIOD_NEW_ACCOUNT",
+      "account_code": 6600,
+      "account_name": "Bad Debt Expense",
+      "message": "Account 6600 is new this period \u2014 opening balance will be zero in comparatives.",
+      "action": "ZERO_OPENING_BALANCE"
+    },
+    {
+      "type": "CURRENT_PERIOD_NEW_ACCOUNT",
+      "account_code": 4300,
+      "account_name": "Other Operating Revenue",
+      "message": "Account 4300 is new this period \u2014 opening balance will be zero in comparatives.",
+      "action": "ZERO_OPENING_BALANCE"
+    },
+    {
+      "type": "CURRENT_PERIOD_NEW_ACCOUNT",
+      "account_code": 6220,
+      "account_name": "Office Supplies",
+      "message": "Account 6220 is new this period \u2014 opening balance will be zero in comparatives.",
+      "action": "ZERO_OPENING_BALANCE"
+    },
+    {
+      "type": "CURRENT_PERIOD_NEW_ACCOUNT",
+      "account_code": 6100,
+      "account_name": "Salaries and Wages",
+      "message": "Account 6100 is new this period \u2014 opening balance will be zero in comparatives.",
+      "action": "ZERO_OPENING_BALANCE"
+    },
+    {
+      "type": "CURRENT_PERIOD_NEW_ACCOUNT",
+      "account_code": 6110,
+      "account_name": "Employee Benefits",
+      "message": "Account 6110 is new this period \u2014 opening balance will be zero in comparatives.",
+      "action": "ZERO_OPENING_BALANCE"
+    },
+    {
+      "type": "CURRENT_PERIOD_NEW_ACCOUNT",
+      "account_code": 6500,
+      "account_name": "Depreciation Expense",
+      "message": "Account 6500 is new this period \u2014 opening balance will be zero in comparatives.",
+      "action": "ZERO_OPENING_BALANCE"
+    },
+    {
+      "type": "CURRENT_PERIOD_NEW_ACCOUNT",
+      "account_code": 4200,
+      "account_name": "Sales Returns and Allowances",
+      "message": "Account 4200 is new this period \u2014 opening balance will be zero in comparatives.",
+      "action": "ZERO_OPENING_BALANCE"
+    },
+    {
+      "type": "CURRENT_PERIOD_NEW_ACCOUNT",
+      "account_code": 6120,
+      "account_name": "Payroll Taxes",
+      "message": "Account 6120 is new this period \u2014 opening balance will be zero in comparatives.",
+      "action": "ZERO_OPENING_BALANCE"
+    },
+    {
+      "type": "CURRENT_PERIOD_NEW_ACCOUNT",
+      "account_code": 7400,
+      "account_name": "Gain/Loss on Disposal of Assets",
+      "message": "Account 7400 is new this period \u2014 opening balance will be zero in comparatives.",
+      "action": "ZERO_OPENING_BALANCE"
+    },
+    {
+      "type": "CURRENT_PERIOD_NEW_ACCOUNT",
+      "account_code": 5100,
+      "account_name": "COGS - Materials",
+      "message": "Account 5100 is new this period \u2014 opening balance will be zero in comparatives.",
+      "action": "ZERO_OPENING_BALANCE"
+    },
+    {
+      "type": "CURRENT_PERIOD_NEW_ACCOUNT",
+      "account_code": 6510,
+      "account_name": "Amortization Expense",
+      "message": "Account 6510 is new this period \u2014 opening balance will be zero in comparatives.",
+      "action": "ZERO_OPENING_BALANCE"
+    },
+    {
+      "type": "CURRENT_PERIOD_NEW_ACCOUNT",
+      "account_code": 6900,
+      "account_name": "Other Operating Expenses",
+      "message": "Account 6900 is new this period \u2014 opening balance will be zero in comparatives.",
+      "action": "ZERO_OPENING_BALANCE"
+    },
+    {
+      "type": "CURRENT_PERIOD_NEW_ACCOUNT",
+      "account_code": 5110,
+      "account_name": "COGS - Direct Labor",
+      "message": "Account 5110 is new this period \u2014 opening balance will be zero in comparatives.",
+      "action": "ZERO_OPENING_BALANCE"
+    }
+  ],
+  "mapped_accounts": [
+    {
+      "account_code": 1110,
+      "account_name": "Cash and Cash Equivalents",
+      "currency": "EUR",
+      "net_balance": "825400.00",
+      "statement": "BS",
+      "account_type": "Asset",
+      "parent_code": 1100.0,
+      "cf_category": "Cash",
+      "normal_balance": "Debit",
+      "mapping_method": "EXACT_MATCH",
+      "confidence": 1.0
+    },
+    {
+      "account_code": 1110,
+      "account_name": "Cash and Cash Equivalents",
+      "currency": "GBP",
+      "net_balance": "412300.00",
+      "statement": "BS",
+      "account_type": "Asset",
+      "parent_code": 1100.0,
+      "cf_category": "Cash",
+      "normal_balance": "Debit",
+      "mapping_method": "EXACT_MATCH",
+      "confidence": 1.0
+    },
+    {
+      "account_code": 1110,
+      "account_name": "Cash and Cash Equivalents",
+      "currency": "USD",
+      "net_balance": "4250000.00",
+      "statement": "BS",
+      "account_type": "Asset",
+      "parent_code": 1100.0,
+      "cf_category": "Cash",
+      "normal_balance": "Debit",
+      "mapping_method": "EXACT_MATCH",
+      "confidence": 1.0
+    },
+    {
+      "account_code": 1120,
+      "account_name": "Accounts Receivable",
+      "currency": "USD",
+      "net_balance": "6180500.00",
+      "statement": "BS",
+      "account_type": "Asset",
+      "parent_code": 1100.0,
+      "cf_category": "Operating",
+      "normal_balance": "Debit",
+      "mapping_method": "EXACT_MATCH",
+      "confidence": 1.0
+    },
+    {
+      "account_code": 1121,
+      "account_name": "Allowance for Doubtful Accounts",
+      "currency": "USD",
+      "net_balance": "-185000.00",
+      "statement": "BS",
+      "account_type": "Asset",
+      "parent_code": 1100.0,
+      "cf_category": "Operating",
+      "normal_balance": "Credit",
+      "mapping_method": "EXACT_MATCH",
+      "confidence": 1.0
+    },
+    {
+      "account_code": 1130,
+      "account_name": "Inventory - Raw Materials",
+      "currency": "USD",
+      "net_balance": "1920000.00",
+      "statement": "BS",
+      "account_type": "Asset",
+      "parent_code": 1100.0,
+      "cf_category": "Operating",
+      "normal_balance": "Debit",
+      "mapping_method": "EXACT_MATCH",
+      "confidence": 1.0
+    },
+    {
+      "account_code": 1131,
+      "account_name": "Inventory - Finished Goods",
+      "currency": "USD",
+      "net_balance": "3410000.00",
+      "statement": "BS",
+      "account_type": "Asset",
+      "parent_code": 1100.0,
+      "cf_category": "Operating",
+      "normal_balance": "Debit",
+      "mapping_method": "EXACT_MATCH",
+      "confidence": 1.0
+    },
+    {
+      "account_code": 1140,
+      "account_name": "Prepaid Expenses",
+      "currency": "USD",
+      "net_balance": "245000.00",
+      "statement": "BS",
+      "account_type": "Asset",
+      "parent_code": 1100.0,
+      "cf_category": "Operating",
+      "normal_balance": "Debit",
+      "mapping_method": "EXACT_MATCH",
+      "confidence": 1.0
+    },
+    {
+      "account_code": 1210,
+      "account_name": "Property, Plant & Equipment - Cost",
+      "currency": "USD",
+      "net_balance": "17007700.00",
+      "statement": "BS",
+      "account_type": "Asset",
+      "parent_code": 1200.0,
+      "cf_category": "Investing",
+      "normal_balance": "Debit",
+      "mapping_method": "EXACT_MATCH",
+      "confidence": 1.0
+    },
+    {
+      "account_code": 1211,
+      "account_name": "Accumulated Depreciation - PPE",
+      "currency": "USD",
+      "net_balance": "-4200000.00",
+      "statement": "BS",
+      "account_type": "Asset",
+      "parent_code": 1200.0,
+      "cf_category": "Investing",
+      "normal_balance": "Credit",
+      "mapping_method": "EXACT_MATCH",
+      "confidence": 1.0
+    },
+    {
+      "account_code": 1220,
+      "account_name": "Intangible Assets - Cost",
+      "currency": "USD",
+      "net_balance": "2800000.00",
+      "statement": "BS",
+      "account_type": "Asset",
+      "parent_code": 1200.0,
+      "cf_category": "Investing",
+      "normal_balance": "Debit",
+      "mapping_method": "EXACT_MATCH",
+      "confidence": 1.0
+    },
+    {
+      "account_code": 1221,
+      "account_name": "Accumulated Amortization",
+      "currency": "USD",
+      "net_balance": "-980000.00",
+      "statement": "BS",
+      "account_type": "Asset",
+      "parent_code": 1200.0,
+      "cf_category": "Investing",
+      "normal_balance": "Credit",
+      "mapping_method": "EXACT_MATCH",
+      "confidence": 1.0
+    },
+    {
+      "account_code": 1230,
+      "account_name": "Goodwill",
+      "currency": "USD",
+      "net_balance": "3500000.00",
+      "statement": "BS",
+      "account_type": "Asset",
+      "parent_code": 1200.0,
+      "cf_category": "Investing",
+      "normal_balance": "Debit",
+      "mapping_method": "EXACT_MATCH",
+      "confidence": 1.0
+    },
+    {
+      "account_code": 1240,
+      "account_name": "Long-term Investments",
+      "currency": "USD",
+      "net_balance": "750000.00",
+      "statement": "BS",
+      "account_type": "Asset",
+      "parent_code": 1200.0,
+      "cf_category": "Investing",
+      "normal_balance": "Debit",
+      "mapping_method": "EXACT_MATCH",
+      "confidence": 1.0
+    },
+    {
+      "account_code": 1250,
+      "account_name": "Deferred Tax Asset",
+      "currency": "USD",
+      "net_balance": "320000.00",
+      "statement": "BS",
+      "account_type": "Asset",
+      "parent_code": 1200.0,
+      "cf_category": "Operating",
+      "normal_balance": "Debit",
+      "mapping_method": "EXACT_MATCH",
+      "confidence": 1.0
+    },
+    {
+      "account_code": 2110,
+      "account_name": "Accounts Payable",
+      "currency": "USD",
+      "net_balance": "-2840000.00",
+      "statement": "BS",
+      "account_type": "Liability",
+      "parent_code": 2100.0,
+      "cf_category": "Operating",
+      "normal_balance": "Credit",
+      "mapping_method": "EXACT_MATCH",
+      "confidence": 1.0
+    },
+    {
+      "account_code": 2120,
+      "account_name": "Accrued Expenses",
+      "currency": "USD",
+      "net_balance": "-1150000.00",
+      "statement": "BS",
+      "account_type": "Liability",
+      "parent_code": 2100.0,
+      "cf_category": "Operating",
+      "normal_balance": "Credit",
+      "mapping_method": "EXACT_MATCH",
+      "confidence": 1.0
+    },
+    {
+      "account_code": 2130,
+      "account_name": "Short-term Debt",
+      "currency": "USD",
+      "net_balance": "-1500000.00",
+      "statement": "BS",
+      "account_type": "Liability",
+      "parent_code": 2100.0,
+      "cf_category": "Financing",
+      "normal_balance": "Credit",
+      "mapping_method": "EXACT_MATCH",
+      "confidence": 1.0
+    },
+    {
+      "account_code": 2140,
+      "account_name": "Current Portion of Long-term Debt",
+      "currency": "USD",
+      "net_balance": "-800000.00",
+      "statement": "BS",
+      "account_type": "Liability",
+      "parent_code": 2100.0,
+      "cf_category": "Financing",
+      "normal_balance": "Credit",
+      "mapping_method": "EXACT_MATCH",
+      "confidence": 1.0
+    },
+    {
+      "account_code": 2150,
+      "account_name": "Income Tax Payable",
+      "currency": "USD",
+      "net_balance": "-420000.00",
+      "statement": "BS",
+      "account_type": "Liability",
+      "parent_code": 2100.0,
+      "cf_category": "Operating",
+      "normal_balance": "Credit",
+      "mapping_method": "EXACT_MATCH",
+      "confidence": 1.0
+    },
+    {
+      "account_code": 2160,
+      "account_name": "Deferred Revenue",
+      "currency": "USD",
+      "net_balance": "-680000.00",
+      "statement": "BS",
+      "account_type": "Liability",
+      "parent_code": 2100.0,
+      "cf_category": "Operating",
+      "normal_balance": "Credit",
+      "mapping_method": "EXACT_MATCH",
+      "confidence": 1.0
+    },
+    {
+      "account_code": 2210,
+      "account_name": "Long-term Debt",
+      "currency": "USD",
+      "net_balance": "-6500000.00",
+      "statement": "BS",
+      "account_type": "Liability",
+      "parent_code": 2200.0,
+      "cf_category": "Financing",
+      "normal_balance": "Credit",
+      "mapping_method": "EXACT_MATCH",
+      "confidence": 1.0
+    },
+    {
+      "account_code": 2220,
+      "account_name": "Lease Liability - Long-term",
+      "currency": "USD",
+      "net_balance": "-1320000.00",
+      "statement": "BS",
+      "account_type": "Liability",
+      "parent_code": 2200.0,
+      "cf_category": "Financing",
+      "normal_balance": "Credit",
+      "mapping_method": "EXACT_MATCH",
+      "confidence": 1.0
+    },
+    {
+      "account_code": 2230,
+      "account_name": "Deferred Tax Liability",
+      "currency": "USD",
+      "net_balance": "-485000.00",
+      "statement": "BS",
+      "account_type": "Liability",
+      "parent_code": 2200.0,
+      "cf_category": "Operating",
+      "normal_balance": "Credit",
+      "mapping_method": "EXACT_MATCH",
+      "confidence": 1.0
+    },
+    {
+      "account_code": 2240,
+      "account_name": "Pension Obligations",
+      "currency": "USD",
+      "net_balance": "-910000.00",
+      "statement": "BS",
+      "account_type": "Liability",
+      "parent_code": 2200.0,
+      "cf_category": "Operating",
+      "normal_balance": "Credit",
+      "mapping_method": "EXACT_MATCH",
+      "confidence": 1.0
+    },
+    {
+      "account_code": 3100,
+      "account_name": "Common Stock",
+      "currency": "USD",
+      "net_balance": "-1000000.00",
+      "statement": "BS",
+      "account_type": "Equity",
+      "parent_code": 3000.0,
+      "cf_category": "Financing",
+      "normal_balance": "Credit",
+      "mapping_method": "EXACT_MATCH",
+      "confidence": 1.0
+    },
+    {
+      "account_code": 3110,
+      "account_name": "Additional Paid-in Capital",
+      "currency": "USD",
+      "net_balance": "-4500000.00",
+      "statement": "BS",
+      "account_type": "Equity",
+      "parent_code": 3000.0,
+      "cf_category": "Financing",
+      "normal_balance": "Credit",
+      "mapping_method": "EXACT_MATCH",
+      "confidence": 1.0
+    },
+    {
+      "account_code": 3200,
+      "account_name": "Retained Earnings",
+      "currency": "USD",
+      "net_balance": "-7240000.00",
+      "statement": "BS",
+      "account_type": "Equity",
+      "parent_code": 3000.0,
+      "cf_category": NaN,
+      "normal_balance": "Credit",
+      "mapping_method": "EXACT_MATCH",
+      "confidence": 1.0
+    },
+    {
+      "account_code": 3310,
+      "account_name": "FX Translation Reserve",
+      "currency": "USD",
+      "net_balance": "-180000.00",
+      "statement": "BS",
+      "account_type": "Equity",
+      "parent_code": 3300.0,
+      "cf_category": NaN,
+      "normal_balance": "Credit",
+      "mapping_method": "EXACT_MATCH",
+      "confidence": 1.0
+    },
+    {
+      "account_code": 3400,
+      "account_name": "Treasury Stock",
+      "currency": "USD",
+      "net_balance": "420000.00",
+      "statement": "BS",
+      "account_type": "Equity",
+      "parent_code": 3000.0,
+      "cf_category": "Financing",
+      "normal_balance": "Debit",
+      "mapping_method": "EXACT_MATCH",
+      "confidence": 1.0
+    },
+    {
+      "account_code": 4100,
+      "account_name": "Product Revenue",
+      "currency": "USD",
+      "net_balance": "-28500000.00",
+      "statement": "PL",
+      "account_type": "Revenue",
+      "parent_code": 4000.0,
+      "cf_category": NaN,
+      "normal_balance": "Credit",
+      "mapping_method": "EXACT_MATCH",
+      "confidence": 1.0
+    },
+    {
+      "account_code": 4110,
+      "account_name": "Service Revenue",
+      "currency": "USD",
+      "net_balance": "-6200000.00",
+      "statement": "PL",
+      "account_type": "Revenue",
+      "parent_code": 4000.0,
+      "cf_category": NaN,
+      "normal_balance": "Credit",
+      "mapping_method": "EXACT_MATCH",
+      "confidence": 1.0
+    },
+    {
+      "account_code": 4200,
+      "account_name": "Sales Returns and Allowances",
+      "currency": "USD",
+      "net_balance": "340000.00",
+      "statement": "PL",
+      "account_type": "Revenue",
+      "parent_code": 4000.0,
+      "cf_category": NaN,
+      "normal_balance": "Debit",
+      "mapping_method": "EXACT_MATCH",
+      "confidence": 1.0
+    },
+    {
+      "account_code": 4300,
+      "account_name": "Other Operating Revenue",
+      "currency": "USD",
+      "net_balance": "-125000.00",
+      "statement": "PL",
+      "account_type": "Revenue",
+      "parent_code": 4000.0,
+      "cf_category": NaN,
+      "normal_balance": "Credit",
+      "mapping_method": "EXACT_MATCH",
+      "confidence": 1.0
+    },
+    {
+      "account_code": 5100,
+      "account_name": "COGS - Materials",
+      "currency": "USD",
+      "net_balance": "9800000.00",
+      "statement": "PL",
+      "account_type": "Expense",
+      "parent_code": 5000.0,
+      "cf_category": NaN,
+      "normal_balance": "Debit",
+      "mapping_method": "EXACT_MATCH",
+      "confidence": 1.0
+    },
+    {
+      "account_code": 5110,
+      "account_name": "COGS - Direct Labor",
+      "currency": "USD",
+      "net_balance": "4200000.00",
+      "statement": "PL",
+      "account_type": "Expense",
+      "parent_code": 5000.0,
+      "cf_category": NaN,
+      "normal_balance": "Debit",
+      "mapping_method": "EXACT_MATCH",
+      "confidence": 1.0
+    },
+    {
+      "account_code": 5120,
+      "account_name": "COGS - Manufacturing Overhead",
+      "currency": "USD",
+      "net_balance": "2650000.00",
+      "statement": "PL",
+      "account_type": "Expense",
+      "parent_code": 5000.0,
+      "cf_category": NaN,
+      "normal_balance": "Debit",
+      "mapping_method": "EXACT_MATCH",
+      "confidence": 1.0
+    },
+    {
+      "account_code": 6100,
+      "account_name": "Salaries and Wages",
+      "currency": "USD",
+      "net_balance": "5400000.00",
+      "statement": "PL",
+      "account_type": "Expense",
+      "parent_code": 6000.0,
+      "cf_category": NaN,
+      "normal_balance": "Debit",
+      "mapping_method": "EXACT_MATCH",
+      "confidence": 1.0
+    },
+    {
+      "account_code": 6110,
+      "account_name": "Employee Benefits",
+      "currency": "USD",
+      "net_balance": "920000.00",
+      "statement": "PL",
+      "account_type": "Expense",
+      "parent_code": 6000.0,
+      "cf_category": NaN,
+      "normal_balance": "Debit",
+      "mapping_method": "EXACT_MATCH",
+      "confidence": 1.0
+    },
+    {
+      "account_code": 6120,
+      "account_name": "Payroll Taxes",
+      "currency": "USD",
+      "net_balance": "410000.00",
+      "statement": "PL",
+      "account_type": "Expense",
+      "parent_code": 6000.0,
+      "cf_category": NaN,
+      "normal_balance": "Debit",
+      "mapping_method": "EXACT_MATCH",
+      "confidence": 1.0
+    },
+    {
+      "account_code": 6200,
+      "account_name": "Rent Expense",
+      "currency": "USD",
+      "net_balance": "480000.00",
+      "statement": "PL",
+      "account_type": "Expense",
+      "parent_code": 6000.0,
+      "cf_category": NaN,
+      "normal_balance": "Debit",
+      "mapping_method": "EXACT_MATCH",
+      "confidence": 1.0
+    },
+    {
+      "account_code": 6210,
+      "account_name": "Utilities",
+      "currency": "USD",
+      "net_balance": "115000.00",
+      "statement": "PL",
+      "account_type": "Expense",
+      "parent_code": 6000.0,
+      "cf_category": NaN,
+      "normal_balance": "Debit",
+      "mapping_method": "EXACT_MATCH",
+      "confidence": 1.0
+    },
+    {
+      "account_code": 6220,
+      "account_name": "Office Supplies",
+      "currency": "USD",
+      "net_balance": "62000.00",
+      "statement": "PL",
+      "account_type": "Expense",
+      "parent_code": 6000.0,
+      "cf_category": NaN,
+      "normal_balance": "Debit",
+      "mapping_method": "EXACT_MATCH",
+      "confidence": 1.0
+    },
+    {
+      "account_code": 6300,
+      "account_name": "Marketing and Advertising",
+      "currency": "USD",
+      "net_balance": "980000.00",
+      "statement": "PL",
+      "account_type": "Expense",
+      "parent_code": 6000.0,
+      "cf_category": NaN,
+      "normal_balance": "Debit",
+      "mapping_method": "EXACT_MATCH",
+      "confidence": 1.0
+    },
+    {
+      "account_code": 6310,
+      "account_name": "Travel and Entertainment",
+      "currency": "USD",
+      "net_balance": "283500.00",
+      "statement": "PL",
+      "account_type": "Expense",
+      "parent_code": 6000.0,
+      "cf_category": NaN,
+      "normal_balance": "Debit",
+      "mapping_method": "EXACT_MATCH",
+      "confidence": 1.0
+    },
+    {
+      "account_code": 6400,
+      "account_name": "Professional Fees",
+      "currency": "USD",
+      "net_balance": "520000.00",
+      "statement": "PL",
+      "account_type": "Expense",
+      "parent_code": 6000.0,
+      "cf_category": NaN,
+      "normal_balance": "Debit",
+      "mapping_method": "EXACT_MATCH",
+      "confidence": 1.0
+    },
+    {
+      "account_code": 6410,
+      "account_name": "Insurance",
+      "currency": "USD",
+      "net_balance": "180000.00",
+      "statement": "PL",
+      "account_type": "Expense",
+      "parent_code": 6000.0,
+      "cf_category": NaN,
+      "normal_balance": "Debit",
+      "mapping_method": "EXACT_MATCH",
+      "confidence": 1.0
+    },
+    {
+      "account_code": 6500,
+      "account_name": "Depreciation Expense",
+      "currency": "USD",
+      "net_balance": "850000.00",
+      "statement": "PL",
+      "account_type": "Expense",
+      "parent_code": 6000.0,
+      "cf_category": "Operating",
+      "normal_balance": "Debit",
+      "mapping_method": "EXACT_MATCH",
+      "confidence": 1.0
+    },
+    {
+      "account_code": 6510,
+      "account_name": "Amortization Expense",
+      "currency": "USD",
+      "net_balance": "220000.00",
+      "statement": "PL",
+      "account_type": "Expense",
+      "parent_code": 6000.0,
+      "cf_category": "Operating",
+      "normal_balance": "Debit",
+      "mapping_method": "EXACT_MATCH",
+      "confidence": 1.0
+    },
+    {
+      "account_code": 6600,
+      "account_name": "Bad Debt Expense",
+      "currency": "USD",
+      "net_balance": "95000.00",
+      "statement": "PL",
+      "account_type": "Expense",
+      "parent_code": 6000.0,
+      "cf_category": "Operating",
+      "normal_balance": "Debit",
+      "mapping_method": "EXACT_MATCH",
+      "confidence": 1.0
+    },
+    {
+      "account_code": 6900,
+      "account_name": "Other Operating Expenses",
+      "currency": "USD",
+      "net_balance": "140000.00",
+      "statement": "PL",
+      "account_type": "Expense",
+      "parent_code": 6000.0,
+      "cf_category": NaN,
+      "normal_balance": "Debit",
+      "mapping_method": "EXACT_MATCH",
+      "confidence": 1.0
+    },
+    {
+      "account_code": 7100,
+      "account_name": "Interest Income",
+      "currency": "USD",
+      "net_balance": "-62000.00",
+      "statement": "PL",
+      "account_type": "Revenue",
+      "parent_code": 7000.0,
+      "cf_category": NaN,
+      "normal_balance": "Credit",
+      "mapping_method": "EXACT_MATCH",
+      "confidence": 1.0
+    },
+    {
+      "account_code": 7200,
+      "account_name": "Interest Expense",
+      "currency": "USD",
+      "net_balance": "410000.00",
+      "statement": "PL",
+      "account_type": "Expense",
+      "parent_code": 7000.0,
+      "cf_category": NaN,
+      "normal_balance": "Debit",
+      "mapping_method": "EXACT_MATCH",
+      "confidence": 1.0
+    },
+    {
+      "account_code": 7300,
+      "account_name": "FX Gain/Loss - Realized",
+      "currency": "USD",
+      "net_balance": "85000.00",
+      "statement": "PL",
+      "account_type": "Expense",
+      "parent_code": 7000.0,
+      "cf_category": "Operating",
+      "normal_balance": "Debit",
+      "mapping_method": "EXACT_MATCH",
+      "confidence": 1.0
+    },
+    {
+      "account_code": 7310,
+      "account_name": "FX Gain/Loss - Unrealized",
+      "currency": "USD",
+      "net_balance": "-42000.00",
+      "statement": "PL",
+      "account_type": "Expense",
+      "parent_code": 7000.0,
+      "cf_category": "Operating",
+      "normal_balance": "Debit",
+      "mapping_method": "EXACT_MATCH",
+      "confidence": 1.0
+    },
+    {
+      "account_code": 7400,
+      "account_name": "Gain/Loss on Disposal of Assets",
+      "currency": "USD",
+      "net_balance": "-18000.00",
+      "statement": "PL",
+      "account_type": "Expense",
+      "parent_code": 7000.0,
+      "cf_category": "Investing",
+      "normal_balance": "Debit",
+      "mapping_method": "EXACT_MATCH",
+      "confidence": 1.0
+    },
+    {
+      "account_code": 8100,
+      "account_name": "Current Tax Expense",
+      "currency": "USD",
+      "net_balance": "680000.00",
+      "statement": "PL",
+      "account_type": "Expense",
+      "parent_code": 8000.0,
+      "cf_category": "Operating",
+      "normal_balance": "Debit",
+      "mapping_method": "EXACT_MATCH",
+      "confidence": 1.0
+    },
+    {
+      "account_code": 8200,
+      "account_name": "Deferred Tax Expense",
+      "currency": "USD",
+      "net_balance": "120000.00",
+      "statement": "PL",
+      "account_type": "Expense",
+      "parent_code": 8000.0,
+      "cf_category": "Operating",
+      "normal_balance": "Debit",
+      "mapping_method": "EXACT_MATCH",
+      "confidence": 1.0
+    }
+  ],
+  "ambiguous_accounts": [
+    {
+      "account_code": 1150,
+      "account_name": "Other Current Assets",
+      "currency": "USD",
+      "net_balance": "78400.00",
+      "statement": "BS",
+      "account_type": "Asset",
+      "issue": "cf_category is TBD in COA",
+      "llm_suggestion": {
+        "suggested_cf_category": "Operating",
+        "confidence": 0.4,
+        "reasoning": "LLM unavailable (HTTP Error 403: Forbidden). Conservative fallback. Manual review required.",
+        "alternatives": [
+          "Investing",
+          "Financing"
+        ]
+      },
+      "action_required": "HUMAN_REVIEW"
+    },
+    {
+      "account_code": 2170,
+      "account_name": "Intercompany Payable",
+      "currency": "USD",
+      "net_balance": "-1240000.00",
+      "statement": "BS",
+      "account_type": "Liability",
+      "issue": "cf_category is TBD in COA",
+      "llm_suggestion": {
+        "suggested_cf_category": "Operating",
+        "confidence": 0.4,
+        "reasoning": "LLM unavailable (HTTP Error 403: Forbidden). Conservative fallback. Manual review required.",
+        "alternatives": [
+          "Investing",
+          "Financing"
+        ]
+      },
+      "action_required": "HUMAN_REVIEW"
+    }
+  ],
+  "unmapped_accounts": [
+    {
+      "account_code": 9999,
+      "account_name": "Suspense - Unmapped",
+      "currency": "USD",
+      "net_balance": "12400.00",
+      "issue": "Account not found in COA",
+      "llm_suggestion": null,
+      "suggested_name": null,
+      "confidence": 0.0,
+      "reasoning": "Suspense accounts must never be silently mapped. The balance must be investigated by the finance team before statement generation. Hard block applied.",
+      "action_required": "HUMAN_REVIEW"
+    }
+  ],
+  "adjustment_validation": [
+    {
+      "entry_id": "JE-001",
+      "description": "Accrue Q4 bonus pool",
+      "date": "2024-12-31",
+      "source": "Finance team \u2014 bonus accrual workbook v3",
+      "total_debit": "850000.00",
+      "total_credit": "850000.00",
+      "status": "ACCEPTED",
+      "issues": [],
+      "lines": [
+        {
+          "account": "6100",
+          "debit": 850000.0,
+          "credit": 0.0,
+          "memo": "Bonus accrual"
+        },
+        {
+          "account": "2120",
+          "debit": 0.0,
+          "credit": 850000.0,
+          "memo": "Accrual offset"
+        }
+      ]
+    },
+    {
+      "entry_id": "JE-002",
+      "description": "Reclassify marketing spend wrongly booked to T&E",
+      "date": "2024-12-28",
+      "source": "Controller note 2024-12-28",
+      "total_debit": "28500.00",
+      "total_credit": "25000.00",
+      "status": "REJECTED",
+      "issues": [
+        {
+          "rule": "DEBIT_CREDIT_BALANCE",
+          "severity": "BLOCKING",
+          "detail": "DR=28500.00 CR=25000.00 diff=3500.00",
+          "plain_english": "This journal entry has a $3500.00 gap between debits and credits. Every entry must balance to zero. The finance team must identify which line is incorrect before this can be posted."
+        }
+      ],
+      "lines": [
+        {
+          "account": "6300",
+          "debit": 28500.0,
+          "credit": 0.0,
+          "memo": "Move from T&E"
+        },
+        {
+          "account": "6310",
+          "debit": 0.0,
+          "credit": 25000.0,
+          "memo": "Reverse from T&E"
+        }
+      ]
+    },
+    {
+      "entry_id": "JE-003",
+      "description": "FX revaluation of EUR cash balance to period-end rate",
+      "date": "2024-12-31",
+      "source": "FX reval calc",
+      "total_debit": "11200.00",
+      "total_credit": "11200.00",
+      "status": "ACCEPTED",
+      "issues": [],
+      "lines": [
+        {
+          "account": "1110",
+          "debit": 11200.0,
+          "credit": 0.0,
+          "memo": "EUR cash uplift"
+        },
+        {
+          "account": "7310",
+          "debit": 0.0,
+          "credit": 11200.0,
+          "memo": "Unrealized FX gain"
+        }
+      ]
+    },
+    {
+      "entry_id": "JE-004",
+      "description": "Bad debt provision top-up",
+      "date": "2024-12-31",
+      "source": "AR aging review",
+      "total_debit": "45000.00",
+      "total_credit": "45000.00",
+      "status": "ACCEPTED",
+      "issues": [],
+      "lines": [
+        {
+          "account": "6600",
+          "debit": 45000.0,
+          "credit": 0.0,
+          "memo": "Top-up reserve"
+        },
+        {
+          "account": "1121",
+          "debit": 0.0,
+          "credit": 45000.0,
+          "memo": "Increase allowance"
+        }
+      ]
+    },
+    {
+      "entry_id": "JE-005",
+      "description": "Reclass conference travel from old code",
+      "date": "2024-12-15",
+      "source": "AP team",
+      "total_debit": "18500.00",
+      "total_credit": "18500.00",
+      "status": "REJECTED",
+      "issues": [
+        {
+          "rule": "UNKNOWN_ACCOUNT",
+          "severity": "BLOCKING",
+          "detail": "Account 6315 not in COA",
+          "plain_english": "Line item references account 6315, which does not exist in the Chart of Accounts. This is likely a typo or deprecated account code. Please confirm with the AP team."
+        }
+      ],
+      "lines": [
+        {
+          "account": "6315",
+          "debit": 18500.0,
+          "credit": 0.0,
+          "memo": "Conf travel"
+        },
+        {
+          "account": "6310",
+          "debit": 0.0,
+          "credit": 18500.0,
+          "memo": "Out of T&E"
+        }
+      ]
+    },
+    {
+      "entry_id": "JE-006",
+      "description": "Depreciation catch-up \u2014 Q4",
+      "date": "2024-12-31",
+      "source": "Fixed asset register",
+      "total_debit": "215000.00",
+      "total_credit": "215000.00",
+      "status": "ACCEPTED",
+      "issues": [],
+      "lines": [
+        {
+          "account": "6500",
+          "debit": 215000.0,
+          "credit": 0.0,
+          "memo": "Q4 dep"
+        },
+        {
+          "account": "1211",
+          "debit": 0.0,
+          "credit": 215000.0,
+          "memo": "Accum dep"
+        }
+      ]
+    },
+    {
+      "entry_id": "JE-007",
+      "description": "Deferred tax true-up",
+      "date": "2024-12-31",
+      "source": "Tax provision memo",
+      "total_debit": "38000.00",
+      "total_credit": "38000.00",
+      "status": "ACCEPTED",
+      "issues": [],
+      "lines": [
+        {
+          "account": "8200",
+          "debit": 38000.0,
+          "credit": 0.0,
+          "memo": "DTA reduction"
+        },
+        {
+          "account": "1250",
+          "debit": 0.0,
+          "credit": 38000.0,
+          "memo": "Reduce DTA"
+        }
+      ]
+    },
+    {
+      "entry_id": "JE-008",
+      "description": "Intercompany settlement \u2014 UK sub",
+      "date": "2024-12-30",
+      "source": "IC reconciliation",
+      "total_debit": "320000.00",
+      "total_credit": "320000.00",
+      "status": "REJECTED",
+      "issues": [
+        {
+          "rule": "CIRCULAR_ENTRY",
+          "severity": "BLOCKING",
+          "detail": "Account(s) on both sides: ['2170']",
+          "plain_english": "This entry debits and credits account 2170 for the same amount \u2014 a circular transaction with no net effect. The IC team should provide the matching entry from the counterparty entity."
+        }
+      ],
+      "lines": [
+        {
+          "account": "2170",
+          "debit": 320000.0,
+          "credit": 0.0,
+          "memo": "IC payable down"
+        },
+        {
+          "account": "2170",
+          "debit": 0.0,
+          "credit": 320000.0,
+          "memo": "IC payable up"
+        }
+      ]
+    },
+    {
+      "entry_id": "JE-009",
+      "description": "Accrue legal fees for ongoing litigation",
+      "date": "2024-12-31",
+      "source": "Legal memo dated 2024-12-29",
+      "total_debit": "75000.00",
+      "total_credit": "75000.00",
+      "status": "ACCEPTED",
+      "issues": [],
+      "lines": [
+        {
+          "account": "6400",
+          "debit": 75000.0,
+          "credit": 0.0,
+          "memo": "Legal accrual"
+        },
+        {
+          "account": "2120",
+          "debit": 0.0,
+          "credit": 75000.0,
+          "memo": "Accrued legal"
+        }
+      ]
+    },
+    {
+      "entry_id": "JE-010",
+      "description": "Reclass long-term debt current portion",
+      "date": "2024-12-31",
+      "source": "Treasury schedule",
+      "total_debit": "200000.00",
+      "total_credit": "200000.00",
+      "status": "ACCEPTED",
+      "issues": [],
+      "lines": [
+        {
+          "account": "2210",
+          "debit": 200000.0,
+          "credit": 0.0,
+          "memo": "Out of LT debt"
+        },
+        {
+          "account": "2140",
+          "debit": 0.0,
+          "credit": 200000.0,
+          "memo": "Into current"
+        }
+      ]
+    }
+  ],
+  "audit_trail": {
+    "description": "Every decision is traceable. Each mapped account records mapping_method (EXACT_MATCH vs LLM_SUGGESTED), confidence score, and COA node assigned. Rejected adjustments record the exact rule that failed and a plain-English explanation. All monetary values stored as Decimal strings to avoid float precision loss.",
+    "blocking_items": [
+      "DUPLICATE_ACCOUNT_CODE",
+      "TB_IMBALANCE",
+      "JE-002: DEBIT_CREDIT_BALANCE",
+      "JE-005: UNKNOWN_ACCOUNT",
+      "JE-008: CIRCULAR_ENTRY"
+    ]
+  }
+}
